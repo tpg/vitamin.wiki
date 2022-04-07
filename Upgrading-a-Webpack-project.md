@@ -1,5 +1,7 @@
 Vitamin is generally intended to be used on a fresh Laravel install, but that doesn't mean you can't upgrade an existing Webpack project. There's just a few more steps you need to take. Trust me, it's worth it.
 
+> I might add this sort of functionality to the Vitamin installation process, but for now, it's still a few manual steps you'll need to take.
+
 This assumes you're already using Inertia and Vue 3. If you're not there yet, then you might have a much bigger upgrade on your hands.
 
 ## Install
@@ -44,6 +46,12 @@ If you've already got Tailwind set up then you'll probably not want to copy the 
 cp vendor/thepublicgood/vitamin/stubs/postcss.config.js ./
 cp vendor/thepublicgood/vitamin/stubs/tailwind.config.js ./
 ```
+
+Once you've copied all the files you need, you'll need to go through them and replace the string `$JSPATH$` with the directory your JavaScript sources are found. Since this is relative to the `resources` directory, it's is likely just: `js`. The files you'll need to update are:
+
+- jsconfig.json
+- vite.config.js
+- tailwind.config.js
 
 ## Update `app.blade.php`
 The only update you need to make to `app.blade.php` is to replace your `app.js` and `app.css` references with `{!! $vitamin !!}`. Here's a simple example of an `app.blade.php` file:
